@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  hacking-lab:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "5000:5000"
+    volumes:
+      - ../logs:/app/logs
+      - ../reports:/app/reports
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+    networks:
+      - lab-network
+    restart: unless-stopped
+
+  # Optional: Add a database service
+  database:
+    image: sqlite:latest
+    volumes:
+      - db_data:/var/lib/sqlite
+    networks:
+      - lab-network
+
+  # Optional: Log aggregation service
+  logstash:
+    image: docker.elastic.co/logstash/logstash:7.15.0
+    volumes:
+      - ../logs:/logs:ro
+      - ./logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+    networks:
+      - lab-network
+    depends_on:
+      - hacking-lab
+
+networks:
+  lab-network:
+    driver: bridge
+
+volumes:
+  db_data:

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Tools - Ethical Hacking Laboratory{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Security Tools</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card tool-card h-100">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-search"></i> Network Scanner</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Scan network ports to discover open services and potential entry points.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success"></i> TCP/UDP port scanning</li>
+                    <li><i class="fas fa-check text-success"></i> Service detection</li>
+                    <li><i class="fas fa-check text-success"></i> Custom port ranges</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('scanner') }}" class="btn btn-primary">Launch Scanner</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card tool-card h-100">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-key"></i> Password Checker</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Analyze password strength and get recommendations for improvement.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success"></i> Strength analysis</li>
+                    <li><i class="fas fa-check text-success"></i> Entropy calculation</li>
+                    <li><i class="fas fa-check text-success"></i> Security recommendations</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('password_checker') }}" class="btn btn-success">Check Password</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card tool-card h-100">
+            <div class="card-header bg-warning text-white">
+                <h5><i class="fas fa-eye"></i> Secret Hunter</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Search for exposed secrets, API keys, and credentials in code.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success"></i> API key detection</li>
+                    <li><i class="fas fa-check text-success"></i> Password scanning</li>
+                    <li><i class="fas fa-check text-success"></i> Token identification</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('secret_hunter') }}" class="btn btn-warning">Hunt Secrets</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card tool-card h-100">
+            <div class="card-header bg-info text-white">
+                <h5><i class="fas fa-bug"></i> Web Fuzzer</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Discover hidden directories, files, and parameters in web applications.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success"></i> Directory fuzzing</li>
+                    <li><i class="fas fa-check text-success"></i> File discovery</li>
+                    <li><i class="fas fa-check text-success"></i> Parameter testing</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('fuzzer') }}" class="btn btn-info">Start Fuzzing</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card tool-card h-100">
+            <div class="card-header bg-danger text-white">
+                <h5><i class="fas fa-chart-line"></i> Log Analyzer</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Analyze logs for security incidents and suspicious patterns.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success"></i> Attack pattern detection</li>
+                    <li><i class="fas fa-check text-success"></i> Anomaly identification</li>
+                    <li><i class="fas fa-check text-success"></i> SIEM-like analysis</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('log_analyzer') }}" class="btn btn-danger">Analyze Logs</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card tool-card h-100">
+            <div class="card-header bg-dark text-white">
+                <h5><i class="fas fa-cogs"></i> Automation</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Automated security scanning and report generation pipeline.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success"></i> Multi-tool automation</li>
+                    <li><i class="fas fa-check text-success"></i> Scheduled scans</li>
+                    <li><i class="fas fa-check text-success"></i> Report generation</li>
+                </ul>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('automation') }}" class="btn btn-dark">Run Pipeline</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Vulnerable Application Section -->
+<div class="card mt-4">
+    <div class="card-header bg-warning text-white">
+        <h5><i class="fas fa-exclamation-triangle"></i> Vulnerable Test Application</h5>
+    </div>
+    <div class="card-body">
+        <p class="lead">Practice your skills on our intentionally vulnerable web application!</p>
+        <p>This application contains various security vulnerabilities for educational purposes:</p>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <h6>Vulnerabilities Included:</h6>
+                <ul>
+                    <li><span class="badge bg-danger">SQL Injection</span> - Login bypass and data extraction</li>
+                    <li><span class="badge bg-danger">XSS</span> - Cross-site scripting in search and comments</li>
+                    <li><span class="badge bg-warning">LFI</span> - Local file inclusion in profile pages</li>
+                    <li><span class="badge bg-warning">IDOR</span> - Insecure direct object references</li>
+                    <li><span class="badge bg-info">File Upload</span> - Unrestricted file upload</li>
+                    <li><span class="badge bg-info">Auth Bypass</span> - Authorization vulnerabilities</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h6>Learning Objectives:</h6>
+                <ul>
+                    <li>Understand common web vulnerabilities</li>
+                    <li>Practice exploitation techniques</li>
+                    <li>Learn about secure coding practices</li>
+                    <li>Test security tools effectiveness</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="mt-3">
+            <a href="{{ url_for('vulnerable.index') }}" class="btn btn-warning btn-lg">
+                <i class="fas fa-bug"></i> Access Vulnerable App
+            </a>
+            <small class="text-muted d-block mt-2">
+                <i class="fas fa-info-circle"></i> Use only in controlled environments for educational purposes
+            </small>
+        </div>
+    </div>
+</div>
+{% endblock %}

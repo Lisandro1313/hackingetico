@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Ethical Hacking Laboratory{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Ethical Hacking Laboratory</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-download"></i> Export Report
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Security Warning -->
+<div class="alert alert-warning" role="alert">
+    <h5><i class="fas fa-exclamation-triangle"></i> Educational Use Only</h5>
+    <p class="mb-0">This laboratory is designed for educational purposes and ethical security testing. Only use on systems you own or have explicit permission to test.</p>
+</div>
+
+<!-- Quick Stats -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="card-title">Tools</h4>
+                        <h2>8</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-tools fa-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="card-title">Scans</h4>
+                        <h2 id="scan-count">0</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-search fa-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="card-title">Alerts</h4>
+                        <h2 id="alert-count">0</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-exclamation-circle fa-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="card-title">Reports</h4>
+                        <h2 id="report-count">0</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-file-alt fa-3x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tools Overview -->
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card tool-card h-100">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-search"></i> Network Tools</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a href="{{ url_for('scanner') }}" class="text-decoration-none">Port Scanner</a>
+                        <span class="badge bg-primary rounded-pill">TCP/UDP</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card tool-card h-100">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-bug"></i> Web Security</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a href="{{ url_for('fuzzer') }}" class="text-decoration-none">Web Fuzzer</a>
+                        <span class="badge bg-success rounded-pill">Directories</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a href="{{ url_for('vulnerable.index') }}" class="text-decoration-none">Vulnerable App</a>
+                        <span class="badge bg-warning rounded-pill">Test Target</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card tool-card h-100">
+            <div class="card-header bg-warning text-white">
+                <h5><i class="fas fa-shield-alt"></i> Security Analysis</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a href="{{ url_for('password_checker') }}" class="text-decoration-none">Password Checker</a>
+                        <span class="badge bg-warning rounded-pill">Strength</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a href="{{ url_for('secret_hunter') }}" class="text-decoration-none">Secret Hunter</a>
+                        <span class="badge bg-danger rounded-pill">Credentials</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a href="{{ url_for('log_analyzer') }}" class="text-decoration-none">Log Analyzer</a>
+                        <span class="badge bg-info rounded-pill">SIEM</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card">
+    <div class="card-header">
+        <h5>Quick Actions</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6>Start Security Scan</h6>
+                <form id="quick-scan-form" class="mb-3">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="quick-target" placeholder="Target (e.g., localhost)" value="localhost">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-play"></i> Start Scan
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <h6>Generate Report</h6>
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-secondary" onclick="generateReport('json')">
+                        <i class="fas fa-file-code"></i> JSON
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="generateReport('html')">
+                        <i class="fas fa-file-alt"></i> HTML
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="card mt-4">
+    <div class="card-header">
+        <h5>Recent Activity</h5>
+    </div>
+    <div class="card-body">
+        <div id="recent-activity">
+            <p class="text-muted">No recent activity</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('quick-scan-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const target = document.getElementById('quick-target').value;
+    
+    if (!target) {
+        alert('Please enter a target');
+        return;
+    }
+    
+    // Show loading
+    const button = this.querySelector('button');
+    const originalText = button.innerHTML;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Scanning...';
+    button.disabled = true;
+    
+    // Run automation pipeline
+    fetch('/api/run-pipeline', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({target: target})
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            addRecentActivity(`Scan completed for ${target}`);
+            updateStats();
+        } else {
+            alert('Scan failed: ' + data.error);
+        }
+    })
+    .catch(error => {
+        alert('Error: ' + error);
+    })
+    .finally(() => {
+        button.innerHTML = originalText;
+        button.disabled = false;
+    });
+});
+
+function generateReport(type) {
+    fetch('/api/generate-report', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({type: type})
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            addRecentActivity(`${type.toUpperCase()} report generated: ${data.report_path}`);
+            updateStats();
+        } else {
+            alert('Report generation failed: ' + data.error);
+        }
+    })
+    .catch(error => {
+        alert('Error: ' + error);
+    });
+}
+
+function addRecentActivity(activity) {
+    const activityDiv = document.getElementById('recent-activity');
+    const timestamp = new Date().toLocaleString();
+    
+    if (activityDiv.querySelector('.text-muted')) {
+        activityDiv.innerHTML = '';
+    }
+    
+    const activityItem = document.createElement('div');
+    activityItem.className = 'alert alert-info alert-dismissible fade show';
+    activityItem.innerHTML = `
+        <strong>${timestamp}</strong> - ${activity}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    activityDiv.insertBefore(activityItem, activityDiv.firstChild);
+    
+    // Keep only last 5 activities
+    const activities = activityDiv.querySelectorAll('.alert');
+    if (activities.length > 5) {
+        activities[activities.length - 1].remove();
+    }
+}
+
+function updateStats() {
+    // Update scan count
+    const scanCount = document.getElementById('scan-count');
+    scanCount.textContent = parseInt(scanCount.textContent) + 1;
+    
+    // Update report count
+    const reportCount = document.getElementById('report-count');
+    reportCount.textContent = parseInt(reportCount.textContent) + 1;
+}
+
+// Load initial stats
+document.addEventListener('DOMContentLoaded', function() {
+    // You can load actual stats from the server here
+});
+</script>
+{% endblock %}

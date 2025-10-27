@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# Database files
+*.db
+*.sqlite3
+
+# Logs
+logs/*.log
+*.log
+
+# Reports (generated content)
+reports/*.html
+reports/*.json
+reports/*.txt
+
+# Uploads from vulnerable app
+vulnerable_app/uploads/*
+!vulnerable_app/uploads/.gitkeep
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Security
+.env
+.env.local
+.env.production
+config.ini
+secrets.json
+
+# Docker
+.dockerignore

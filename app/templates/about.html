@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}About - Ethical Hacking Laboratory{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">About Ethical Hacking Laboratory</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h3>Educational Security Testing Platform</h3>
+                <p class="lead">
+                    This laboratory provides a comprehensive, safe environment for learning cybersecurity concepts and ethical hacking techniques.
+                </p>
+                
+                <h4>Purpose</h4>
+                <p>
+                    The Ethical Hacking Laboratory is designed to help security professionals, students, and enthusiasts:
+                </p>
+                <ul>
+                    <li>Learn about common security vulnerabilities</li>
+                    <li>Practice penetration testing techniques</li>
+                    <li>Understand defensive security measures</li>
+                    <li>Develop secure coding practices</li>
+                    <li>Test security tools in a controlled environment</li>
+                </ul>
+
+                <h4>Features</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Security Tools</h5>
+                        <ul>
+                            <li>Port Scanner - Network reconnaissance</li>
+                            <li>Web Fuzzer - Directory and file discovery</li>
+                            <li>Password Checker - Strength analysis</li>
+                            <li>Secret Hunter - Credential detection</li>
+                            <li>Log Analyzer - SIEM-like capabilities</li>
+                            <li>Automation Pipeline - Integrated scanning</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Vulnerable Applications</h5>
+                        <ul>
+                            <li>SQL Injection examples</li>
+                            <li>Cross-Site Scripting (XSS)</li>
+                            <li>Local File Inclusion (LFI)</li>
+                            <li>Insecure Direct Object References</li>
+                            <li>File Upload vulnerabilities</li>
+                            <li>Authorization bypass techniques</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4>Legal and Ethical Guidelines</h4>
+                <div class="alert alert-warning">
+                    <h5><i class="fas fa-exclamation-triangle"></i> Important Notice</h5>
+                    <ul class="mb-0">
+                        <li><strong>Educational Use Only:</strong> This platform is intended solely for educational purposes</li>
+                        <li><strong>Authorized Testing:</strong> Only test systems you own or have explicit written permission to test</li>
+                        <li><strong>No Malicious Use:</strong> Do not use these tools for illegal or unauthorized activities</li>
+                        <li><strong>Responsible Disclosure:</strong> If you discover vulnerabilities, follow responsible disclosure practices</li>
+                        <li><strong>Local Environment:</strong> Recommended for use in isolated lab environments only</li>
+                    </ul>
+                </div>
+
+                <h4>Technology Stack</h4>
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Backend</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-python"></i> Python 3.x</li>
+                            <li><i class="fas fa-server"></i> Flask Framework</li>
+                            <li><i class="fas fa-database"></i> SQLite Database</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Frontend</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-html5"></i> HTML5</li>
+                            <li><i class="fab fa-css3-alt"></i> CSS3/Bootstrap</li>
+                            <li><i class="fab fa-js"></i> JavaScript</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Security</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-shield-alt"></i> Custom Security Tools</li>
+                            <li><i class="fas fa-network-wired"></i> Network Scanning</li>
+                            <li><i class="fas fa-bug"></i> Vulnerability Testing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5>Quick Start Guide</h5>
+            </div>
+            <div class="card-body">
+                <ol>
+                    <li><strong>Explore Tools:</strong> Navigate through the security tools in the sidebar</li>
+                    <li><strong>Start with Scanner:</strong> Try the port scanner on localhost</li>
+                    <li><strong>Test Vulnerable App:</strong> Practice on the intentionally vulnerable application</li>
+                    <li><strong>Analyze Results:</strong> Use the log analyzer to review activities</li>
+                    <li><strong>Generate Reports:</strong> Create comprehensive security reports</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header bg-success text-white">
+                <h5>Learning Resources</h5>
+            </div>
+            <div class="card-body">
+                <h6>Recommended Reading:</h6>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-book"></i> OWASP Top 10</li>
+                    <li><i class="fas fa-book"></i> Web Application Security</li>
+                    <li><i class="fas fa-book"></i> Network Security Basics</li>
+                    <li><i class="fas fa-book"></i> Ethical Hacking Fundamentals</li>
+                </ul>
+                
+                <h6>Practice Platforms:</h6>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-link"></i> OWASP WebGoat</li>
+                    <li><i class="fas fa-link"></i> DVWA</li>
+                    <li><i class="fas fa-link"></i> HackTheBox</li>
+                    <li><i class="fas fa-link"></i> VulnHub</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header bg-info text-white">
+                <h5>System Information</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <tr>
+                        <td>Version:</td>
+                        <td>1.0.0</td>
+                    </tr>
+                    <tr>
+                        <td>Platform:</td>
+                        <td>Cross-platform</td>
+                    </tr>
+                    <tr>
+                        <td>License:</td>
+                        <td>Educational</td>
+                    </tr>
+                    <tr>
+                        <td>Updated:</td>
+                        <td>October 2025</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

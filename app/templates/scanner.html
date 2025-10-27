@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}Port Scanner - Ethical Hacking Laboratory{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Port Scanner</h1>
+</div>
+
+<div class="alert alert-info" role="alert">
+    <h6><i class="fas fa-info-circle"></i> Ethical Usage Notice</h6>
+    <p class="mb-0">Only scan targets you own or have explicit permission to test. Scanning unauthorized systems is illegal.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Scan Configuration</h5>
+            </div>
+            <div class="card-body">
+                <form id="scan-form">
+                    <div class="mb-3">
+                        <label for="target" class="form-label">Target Host</label>
+                        <input type="text" class="form-control" id="target" value="localhost" placeholder="localhost, 127.0.0.1, 192.168.1.1">
+                        <div class="form-text">Enter IP address or hostname</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="ports" class="form-label">Ports</label>
+                        <select class="form-select" id="port-preset" onchange="updatePortRange()">
+                            <option value="common">Common Ports (1-1000)</option>
+                            <option value="web">Web Ports (80,443,8080,8443)</option>
+                            <option value="all">All Ports (1-65535)</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3" id="custom-ports" style="display: none;">
+                        <label for="ports" class="form-label">Custom Port Range</label>
+                        <input type="text" class="form-control" id="ports" placeholder="22,80,443 or 1-1000">
+                        <div class="form-text">Comma-separated ports or ranges (e.g., 22,80,443 or 1-1000)</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Start Scan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Scan Status</h5>
+            </div>
+            <div class="card-body">
+                <div id="scan-status">
+                    <p class="text-muted">Ready to scan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h5>Scan Results</h5>
+    </div>
+    <div class="card-body">
+        <div id="results-container" style="display: none;">
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <div class="card bg-info text-white">
+                        <div class="card-body text-center">
+                            <h4 id="total-ports">0</h4>
+                            <p>Total Ports</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-success text-white">
+                        <div class="card-body text-center">
+                            <h4 id="open-ports">0</h4>
+                            <p>Open Ports</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-secondary text-white">
+                        <div class="card-body text-center">
+                            <h4 id="closed-ports">0</h4>
+                            <p>Closed Ports</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-danger text-white">
+                        <div class="card-body text-center">
+                            <h4 id="error-ports">0</h4>
+                            <p>Errors</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="open-ports-table" style="display: none;">
+                <h6>Open Ports</h6>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Port</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="open-ports-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="no-results">
+            <p class="text-muted">No scan results yet. Start a scan to see results here.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function updatePortRange() {
+    const preset = document.getElementById('port-preset').value;
+    const customDiv = document.getElementById('custom-ports');
+    const portsInput = document.getElementById('ports');
+    
+    if (preset === 'custom') {
+        customDiv.style.display = 'block';
+    } else {
+        customDiv.style.display = 'none';
+        
+        switch(preset) {
+            case 'common':
+                portsInput.value = '1-1000';
+                break;
+            case 'web':
+                portsInput.value = '80,443,8080,8443,3000,8000';
+                break;
+            case 'all':
+                portsInput.value = '1-65535';
+                break;
+        }
+    }
+}
+
+document.getElementById('scan-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const target = document.getElementById('target').value;
+    const preset = document.getElementById('port-preset').value;
+    let ports = document.getElementById('ports').value;
+    
+    if (preset !== 'custom') {
+        updatePortRange();
+        ports = document.getElementById('ports').value;
+    }
+    
+    if (!target) {
+        alert('Please enter a target host');
+        return;
+    }
+    
+    if (!ports) {
+        alert('Please specify ports to scan');
+        return;
+    }
+    
+    // Update UI
+    const statusDiv = document.getElementById('scan-status');
+    statusDiv.innerHTML = `
+        <div class="d-flex align-items-center">
+            <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+            <span>Scanning ${target}...</span>
+        </div>
+    `;
+    
+    const submitBtn = this.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Scanning...';
+    
+    // Make API call
+    fetch('/api/scan', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            target: target,
+            ports: ports
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            displayResults(data.results);
+            statusDiv.innerHTML = `
+                <div class="alert alert-success mb-0">
+                    <i class="fas fa-check-circle"></i> Scan completed successfully
+                </div>
+            `;
+        } else {
+            statusDiv.innerHTML = `
+                <div class="alert alert-danger mb-0">
+                    <i class="fas fa-exclamation-circle"></i> Scan failed: ${data.error}
+                </div>
+            `;
+        }
+    })
+    .catch(error => {
+        statusDiv.innerHTML = `
+            <div class="alert alert-danger mb-0">
+                <i class="fas fa-exclamation-circle"></i> Error: ${error}
+            </div>
+        `;
+    })
+    .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fas fa-search"></i> Start Scan';
+    });
+});
+
+function displayResults(results) {
+    // Show results container
+    document.getElementById('results-container').style.display = 'block';
+    document.getElementById('no-results').style.display = 'none';
+    
+    // Update statistics
+    document.getElementById('total-ports').textContent = results.total_ports || 0;
+    document.getElementById('open-ports').textContent = results.open_ports ? results.open_ports.length : 0;
+    document.getElementById('closed-ports').textContent = results.closed_ports ? results.closed_ports.length : 0;
+    document.getElementById('error-ports').textContent = results.errors ? results.errors.length : 0;
+    
+    // Display open ports table
+    if (results.open_ports && results.open_ports.length > 0) {
+        const tableDiv = document.getElementById('open-ports-table');
+        const tbody = document.getElementById('open-ports-tbody');
+        
+        tbody.innerHTML = '';
+        
+        results.open_ports.forEach(port => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${port.port}</strong></td>
+                <td>${port.service || 'Unknown'}</td>
+                <td><span class="badge bg-success">${port.status}</span></td>
+            `;
+            tbody.appendChild(row);
+        });
+        
+        tableDiv.style.display = 'block';
+    } else {
+        document.getElementById('open-ports-table').style.display = 'none';
+    }
+}
+
+// Initialize
+updatePortRange();
+</script>
+{% endblock %}

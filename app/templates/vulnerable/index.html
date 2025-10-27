@@ -1,0 +1,130 @@
+{% extends "vulnerable/base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="jumbotron bg-light p-5 rounded">
+            <h1 class="display-4">Vulnerable Test Application</h1>
+            <p class="lead">Welcome to our intentionally vulnerable web application designed for security testing and education.</p>
+            <hr class="my-4">
+            <p>This application contains various security vulnerabilities that you can discover and exploit in a safe, controlled environment.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header bg-danger text-white">
+                        <h5><i class="fas fa-database"></i> SQL Injection</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Test SQL injection vulnerabilities in the login form and search functionality.</p>
+                        <a href="{{ url_for('vulnerable.login') }}" class="btn btn-danger">Try Login</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-white">
+                        <h5><i class="fas fa-code"></i> Cross-Site Scripting</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Discover XSS vulnerabilities in search and comment features.</p>
+                        <a href="{{ url_for('vulnerable.search') }}" class="btn btn-warning">Search Page</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5><i class="fas fa-file"></i> File Inclusion</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Test local file inclusion vulnerabilities in the profile section.</p>
+                        <a href="{{ url_for('vulnerable.profile') }}" class="btn btn-info">Profile Page</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h5><i class="fas fa-upload"></i> File Upload</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Test file upload vulnerabilities and restrictions.</p>
+                        <a href="{{ url_for('vulnerable.upload') }}" class="btn btn-secondary">Upload Files</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5>Testing Credentials</h5>
+            </div>
+            <div class="card-body">
+                <h6>Default Users:</h6>
+                <table class="table table-sm">
+                    <tr>
+                        <td><strong>admin</strong></td>
+                        <td>admin123</td>
+                    </tr>
+                    <tr>
+                        <td><strong>user</strong></td>
+                        <td>password</td>
+                    </tr>
+                    <tr>
+                        <td><strong>test</strong></td>
+                        <td>test123</td>
+                    </tr>
+                </table>
+                
+                <h6>SQL Injection Payloads:</h6>
+                <ul class="list-unstyled small">
+                    <li><code>' OR '1'='1</code></li>
+                    <li><code>admin'--</code></li>
+                    <li><code>' UNION SELECT 1,2,3--</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header bg-warning text-white">
+                <h5>Vulnerability List</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between">
+                        SQL Injection
+                        <span class="badge bg-danger">Critical</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        XSS (Stored/Reflected)
+                        <span class="badge bg-danger">High</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        Local File Inclusion
+                        <span class="badge bg-warning">Medium</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        IDOR
+                        <span class="badge bg-warning">Medium</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        Auth Bypass
+                        <span class="badge bg-info">Low</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        File Upload
+                        <span class="badge bg-info">Low</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

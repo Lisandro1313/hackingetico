@@ -1,0 +1,16 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Ethical Hacking Lab",
+			"type": "shell",
+			"command": "C:/Python312/python.exe",
+			"args": [
+				"app.py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

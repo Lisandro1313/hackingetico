@@ -1,0 +1,51 @@
+{% extends "vulnerable/base.html" %}
+
+{% block title %}Login - Vulnerable App{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4><i class="fas fa-sign-in-alt"></i> Login</h4>
+                <small>Vulnerable to SQL Injection <span class="badge bg-danger vuln-badge">SQLi</span></small>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" class="form-control" name="username" id="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" name="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-warning">
+                <h6><i class="fas fa-bug"></i> Vulnerability Hints</h6>
+            </div>
+            <div class="card-body">
+                <h6>SQL Injection Testing:</h6>
+                <p>Try these payloads in the username field:</p>
+                <ul class="list-unstyled">
+                    <li><code>' OR '1'='1'--</code></li>
+                    <li><code>admin'--</code></li>
+                    <li><code>' OR 1=1#</code></li>
+                </ul>
+                
+                <h6>What to look for:</h6>
+                <ul>
+                    <li>Successful login without valid credentials</li>
+                    <li>Database error messages</li>
+                    <li>Different response times or behaviors</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
