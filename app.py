@@ -3,6 +3,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 import logging
 import os
+import secrets
 from datetime import datetime
 import json
 
@@ -18,8 +19,8 @@ from tools.report_generator import ReportGenerator
 # Import vulnerable app
 from vulnerable_app.vulnerable_routes import vulnerable_bp
 
-app = Flask(__name__)
-app.secret_key = 'your-secret-key-change-this'
+app = Flask(__name__, template_folder='app/templates')
+app.secret_key = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
 
 # Register vulnerable app blueprint
 app.register_blueprint(vulnerable_bp, url_prefix='/vulnerable')
@@ -246,4 +247,5 @@ def about():
 
 if __name__ == '__main__':
     init_db()
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    # Intentionally vulnerable app: only reachable from this machine unless HOST says otherwise.
+    app.run(host=os.environ.get('HOST', '127.0.0.1'), port=5000)
